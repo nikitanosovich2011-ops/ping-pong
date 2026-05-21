@@ -1,12 +1,13 @@
 from pygame import *
+from random import *
 font.init()
 
 window=display.set_mode((700,500))
 display.set_caption('Пинг-понг')
 #background=transform.scale(image.load("фон.jpg"),(700,500))
 back = (137, 225, 239)
-a=0
-b=0
+a=randint(0,1)
+b=randint(0,1)
 
 class Gamespite(sprite.Sprite):
     def __init__(self,picture,speed,x,y,px,py):
@@ -79,10 +80,10 @@ while game:
             a=1-a
         if ball.rect.x>650:
             finish=True
-            play1+=1
+            play1+=1#забит гол игроку 2
         elif ball.rect.x<-10:
             finish=True
-            play2+=1
+            play2+=1#забит гол игроку 1
         if sprite.collide_rect(ball, player1) or sprite.collide_rect(ball, player2):
             if c==0:
                 a=1-a
